@@ -1,0 +1,46 @@
+# Configuration for Medical Image Translation
+
+# Dataset settings
+data:
+  brats_root: "/path/to/BraTS2023"
+  upenn_root: "/path/to/UPenn-GBM"
+  source_modality: "flair"
+  target_modality: "t1"
+  image_size: [128, 128, 128]
+  batch_size: 2
+  num_workers: 4
+
+# Model settings
+model:
+  name: "pix2pix"  # Options: unet, resunet, pix2pix
+  in_channels: 1
+  out_channels: 1
+  num_filters: 64
+  lambda_l1: 100.0
+  lambda_gan: 1.0
+
+# Training settings
+training:
+  epochs: 200
+  learning_rate: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  weight_decay: 0.0
+  lr_scheduler: "linear"  # Options: linear, cosine, step
+  lr_decay_epoch: 100
+  
+# Validation settings
+validation:
+  val_interval: 1
+  save_interval: 10
+  
+# Logging settings
+logging:
+  log_dir: "./results"
+  model_name: "medical_image_translation"
+  log_interval: 10
+  
+# Device settings
+device:
+  gpu: 0
+  mixed_precision: true

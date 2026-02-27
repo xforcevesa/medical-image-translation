@@ -1,0 +1,40 @@
+# Quick test configuration for Medical Image Translation
+
+data:
+  brats_root: "./data/sample_brats2023"
+  upenn_root: "./data/sample_upenn_gbm"
+  source_modality: "flair"
+  target_modality: "t1"
+  image_size: [32, 32, 16]
+  batch_size: 2
+  num_workers: 0
+
+model:
+  name: "unet"
+  in_channels: 1
+  out_channels: 1
+  num_filters: 8
+  lambda_l1: 100.0
+  lambda_gan: 1.0
+
+training:
+  epochs: 3
+  learning_rate: 0.001
+  beta1: 0.5
+  beta2: 0.999
+  weight_decay: 0.0
+  lr_scheduler: "linear"
+  lr_decay_epoch: 2
+
+validation:
+  val_interval: 1
+  save_interval: 1
+
+logging:
+  log_dir: "./results"
+  model_name: "quick_test"
+  log_interval: 1
+
+device:
+  gpu: 0
+  mixed_precision: false
